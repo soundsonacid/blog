@@ -1,0 +1,5 @@
+{
+  // save when you switch away from vscode (e.g. tab to chrome) instead of
+  // on a timer — the site reloads exactly once, right before you look at it
+  "files.autoSave": "onFocusChange"
+}

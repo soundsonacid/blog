@@ -1,0 +1,5 @@
+_site/
+.DS_Store
+
+# wip posts, kept local until ready
+src/blog/profiling/

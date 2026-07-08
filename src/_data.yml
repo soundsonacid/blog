@@ -1,0 +1,17 @@
+site:
+  title: soundsonacid
+  author: Frank
+  description: >-
+    Frank. I build trading systems and write about performance,
+    infrastructure, and whatever else.
+  github: https://github.com/soundsonacid
+  twitter: https://twitter.com/soundsonacid
+
+layout: layouts/base.vto
+
+metas:
+  site: soundsonacid
+  title: =title
+  description: =description
+  twitter: "@soundsonacid"
+  lang: en

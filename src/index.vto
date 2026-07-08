@@ -1,0 +1,26 @@
+---
+url: /
+---
+<section class="home-posts">
+  {{> const groups = new Map();
+     for (const p of search.pages("type=post", "date=desc")) {
+       const y = p.date.getUTCFullYear();
+       if (!groups.has(y)) groups.set(y, []);
+       groups.get(y).push(p);
+     }
+  }}
+  {{ for entry of groups }}
+    <section class="year-group">
+      <h2 class="year">{{ entry[0] }}</h2>
+      <ul class="post-list">
+        {{ for post of entry[1] }}
+          <li>
+            <a href="{{ post.url }}">{{ post.title }}</a>
+            <span class="dots"></span>
+            <time datetime="{{ post.date |> isodate }}">{{ post.date |> humandate('short') }}</time>
+          </li>
+        {{ /for }}
+      </ul>
+    </section>
+  {{ /for }}
+</section>
