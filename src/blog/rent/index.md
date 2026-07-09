@@ -30,7 +30,7 @@ pub struct Rent {
 
 SIMD-194 changes the rent semantics by:
 - Deprecating the use of the `exemption_threshold` field
-- Halfing `exemption_threshold` from 2.0 to 1.0
+- Halving `exemption_threshold` from 2.0 to 1.0
 - Renaming `lamports_per_byte_year` to `lamports_per_byte`
 - Doubling `lamports_per_byte` from 3,480 to 6,960
 
@@ -147,7 +147,7 @@ Mollusk did not switch rent layout until [May 26th](https://github.com/anza-xyz/
 
 ## conclusion
 
-Weird little bugs like this are not uncommon in Solana.  They probably happen at a much higher rate than in other types of programming.  This is extremely frustrating devex.  We've just seen that using two very popular crates, maintained by the same team, could have forced you fighting a very sneaky implementation drift bug in an oft-forgotten part of the protocol.
+Weird little bugs like this are not uncommon in Solana.  They probably happen at a much higher rate than in other types of programming.  This is extremely frustrating devex.  We've just seen that using two very popular crates, maintained by the same team, could have forced you into fighting a very sneaky implementation drift bug in an oft-forgotten part of the protocol.
 
 Solana devs typically call this "chewing glass".
 
