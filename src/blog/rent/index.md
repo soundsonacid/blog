@@ -35,7 +35,7 @@ SIMD-194 changes the rent semantics by:
 
 The stated goal of 194 is to replace all `f64` math for rent calculations in official SDKs with `u64` math, which reduces the compute unit consumption on functions like `Rent::minimum_balance` from 256 CUs to 8. [^2] Given that [SIMD-84](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0084-disable-rent-fees-collection.md) disabled rent collection years ago, this change makes a lot of sense.
 
-[^2]: A "compute unit" is a measure of how expensive it is for a validator to execute a transaction.  Generally, 1 sBPF instruction == 1 CU.
+[^2]: A "compute unit" is a measure of how expensive it is for a validator to execute a transaction. 1 sBPF instruction == 1 CU.
 
 194 activated on [March 17th](https://discord.com/channels/428295358100013066/1483498477278203904/1483530546372935741) on Solana mainnet.
 
