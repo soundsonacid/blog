@@ -22,6 +22,12 @@ const site = lume(
         [anchor, {
           level: 2,
           permalink: anchor.permalink.headerLink({ safariReaderFix: true }),
+          // plain ascii slugs — the default percent-encodes ?, &, :: etc,
+          // which makes ugly urls and ids that break naive lookups
+          slugify: (s: string) =>
+            s.toLowerCase().trim()
+              .replace(/[^a-z0-9_]+/g, "-")
+              .replace(/^-+|-+$/g, ""),
         }],
       ],
     },

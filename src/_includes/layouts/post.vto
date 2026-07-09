@@ -20,7 +20,10 @@ layout: layouts/base.vto
   const links = [...document.querySelectorAll(".toc-side a")];
   if (!links.length) return;
   const pairs = links
-    .map((a) => [document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))), a])
+    .map((a) => {
+      const raw = a.getAttribute("href").slice(1);
+      return [document.getElementById(raw) || document.getElementById(decodeURIComponent(raw)), a];
+    })
     .filter((p) => p[0]);
   const update = () => {
     let cur = null;

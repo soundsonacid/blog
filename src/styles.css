@@ -617,12 +617,13 @@ aside.sidenote p:last-child { margin-bottom: 0; }
 
 /* -------------------------------------------------------------- footnotes */
 
-.footnotes-sep {
-  margin-top: 3rem;
-}
+.footnotes-sep { display: none; }
 .footnotes {
   font-size: 0.85em;
   color: var(--ink-dim);
+  margin-top: 3rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
 }
 .footnotes p { display: inline; }
 .footnote-ref a, a.footnote-backref {
