@@ -168,7 +168,10 @@ pre,
     order: 1;
     min-width: 0;
     width: 100%;
-    margin: 0;
+    /* explicit width defeats the fit-content flex sizing (mobile overflow);
+       auto margins keep the clamped column centered just below the
+       sidebar breakpoint */
+    margin: 0 auto;
   }
   .sidebar {
     order: 2;
