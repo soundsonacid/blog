@@ -1,6 +1,7 @@
 ---
 title: Rent
 date: 2026-07-07
+description: soundsonacid - Rent
 ---
 
 Someone came to me today with a weird program error in simulation, where an account was throwing `InsufficientFundsForRent` despite being properly funded.  After a few minutes looking through their test output, I remembered a bug that I found in a [very commonly used test harness](https://github.com/anza-xyz/mollusk) a few months ago that caused the same problem.  Turns out that they were using an older-ish version of an [alternative test harness](https://github.com/LiteSVM/litesvm) which _also_ had this bug!
@@ -142,13 +143,15 @@ Either way, this change generally shouldn't have been a problem.  `pinocchio-sys
 
 Pinocchio is primarily maintained by [Anza](https://github.com/anza-xyz).  Anza is the core dev team behind the Agave validator client, and among other things, the Mollusk test framework.
 
-Mollusk did not switch rent layout until [May 26th](https://github.com/anza-xyz/mollusk/pull/257).  This means that if you upgraded to `pinocchio-system` v0.6.0 anytime before May 26th and used Mollusk to drive your program test suite, you probably saw some bizarre `InsufficientFundsForRent` errors caused by this bug.  This is a **70 day gap** between when Anza endorsed the SIMD-194 feature activation on mainnet and when they updated their program test framework.
+Mollusk did not switch rent layout until [May 26th](https://github.com/anza-xyz/mollusk/pull/257).  This means that if you upgraded to `pinocchio-system` v0.6.0 anytime before May 26th and used Mollusk to drive your program test suite, you probably saw some bizarre `InsufficientFundsForRent` errors caused by this bug.
 
 ## conclusion
 
 Weird little bugs like this are not uncommon in Solana.  They probably happen at a much higher rate than in other types of programming.  This is extremely frustrating devex.  We've just seen that using two very popular crates, maintained by the same team, could have forced you fighting a very sneaky implementation drift bug in an oft-forgotten part of the protocol.
 
-Solana devs typically call stuff like this "chewing glass".  I don't really enjoy the taste of glass because it's very similar to blood.
+Solana devs typically call this "chewing glass".
+
+I don't really enjoy the taste of glass.  It's very similar to blood.
 
 #### example repo
 If you want to see this bug in action, [this repo](https://github.com/soundsonacid/rent) shows what happens on `pinocchio-system` v0.6.0 when simulated against a couple different versions of LiteSVM & Mollusk.

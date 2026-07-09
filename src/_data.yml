@@ -1,9 +1,8 @@
 site:
   title: soundsonacid
-  author: Frank
+  author: frank
   description: >-
-    Frank. I build trading systems and write about performance,
-    infrastructure, and whatever else.
+    solana / systems / trading
   github: https://github.com/soundsonacid
   twitter: https://twitter.com/soundsonacid
 
@@ -13,5 +12,6 @@ metas:
   site: soundsonacid
   title: =title
   description: =description
+  image: /og.png
   twitter: "@soundsonacid"
   lang: en
