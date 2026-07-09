@@ -161,7 +161,15 @@ pre,
     flex-direction: column;
     min-height: 100vh;
   }
-  .content { order: 1; }
+  /* min-width:0 lets the flex item shrink below its content's intrinsic
+     width — otherwise one long code line inflates the page past the
+     viewport and the footer/background only paints partway */
+  .content {
+    order: 1;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+  }
   .sidebar {
     order: 2;
     margin-top: auto;
@@ -289,6 +297,10 @@ h2.year {
   content: "∿ ";
   color: var(--acid);
 }
+
+/* break long identifiers (types, paths) rather than overflow the viewport;
+   inherited everywhere in the prose, only kicks in when a token can't fit */
+.post-body { overflow-wrap: break-word; }
 
 .post-body p { margin: 0 0 1.1em; }
 
