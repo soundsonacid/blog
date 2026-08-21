@@ -4,7 +4,7 @@ site:
   description: >-
     solana / systems / trading
   github: https://github.com/soundsonacid
-  twitter: https://twitter.com/soundsonacid
+  twitter: https://twitter.com/dreamsin_3d
 
 layout: layouts/base.vto
 
@@ -13,5 +13,5 @@ metas:
   title: =title
   description: =description
   image: /og.png
-  twitter: "@soundsonacid"
+  twitter: "@dreamsin_3d"
   lang: en
