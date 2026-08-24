@@ -1,5 +1,6 @@
 export const layout = "layouts/post.vto";
 export const type = "post";
+export const openGraphLayout = "og_post.jsx";
 
 // Posts are either flat files (2026-07-06_name.md) or folders with assets
 // (name/index.md + images). Either way the URL is /blog/name/ with any

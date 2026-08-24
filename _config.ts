@@ -3,6 +3,7 @@ import { Page } from "lume/core/file.ts";
 import codeHighlight from "lume/plugins/code_highlight.ts";
 import feed from "lume/plugins/feed.ts";
 import metas from "lume/plugins/metas.ts";
+import ogImages from "lume/plugins/og_images.ts";
 import readingInfo from "lume/plugins/reading_info.ts";
 
 import anchor from "npm:markdown-it-anchor@9";
@@ -35,6 +36,29 @@ const site = lume(
 );
 
 site.use(codeHighlight());
+// per-post social cards rendered from og_post.jsx; must run before metas()
+// so the generated image lands in each post's metas.image. satori can't
+// read woff2, so _includes/fonts holds woff copies of the site fonts.
+site.use(ogImages({
+  options: {
+    width: 1200,
+    height: 630,
+    fonts: [
+      {
+        name: "Young Serif",
+        weight: 400,
+        style: "normal",
+        data: (await Deno.readFile(site.src("_includes/fonts/young-serif-400.woff"))).buffer as ArrayBuffer,
+      },
+      {
+        name: "JetBrains Mono",
+        weight: 400,
+        style: "normal",
+        data: (await Deno.readFile(site.src("_includes/fonts/jetbrains-mono-400.woff"))).buffer as ArrayBuffer,
+      },
+    ],
+  },
+}));
 site.use(metas());
 
 // format dates in UTC so a frontmatter `date: 2026-07-06` doesn't render
